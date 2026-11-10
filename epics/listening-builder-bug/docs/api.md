@@ -64,6 +64,15 @@ curl --location '{{agents_url}}/v1/builder-batches/{{batch_id}}/retry' \
 
 ## 4. Kiểm tra kết quả builder
 
+API chẩn đoán (chỉ đọc, mọi role trừ END_USER): đối chiếu sẵn audio của từng practice question với transcript, vùng `locate_info` và vùng đáp án builder dùng, kèm cờ lỗi. Mô tả response và các cờ ở `ai-bot-guide.md` mục 4.
+
+```bash
+curl --location '{{agents_url}}/v1/guided-retry/diagnose?quiz_id={{quiz_id}}&question_id={{question_id}}' \
+--header 'Authorization: Bearer {{token}}'
+```
+
+Dữ liệu thô từ app-api:
+
 Practice flow hiện tại của một câu:
 
 ```bash
