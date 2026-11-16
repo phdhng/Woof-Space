@@ -1,0 +1,97 @@
+! DBP-DS-A
+enable
+configure terminal
+hostname DBP-DS-A
+no ip domain-lookup
+banner motd #DBP-DS-A - HospitalNet. Chi danh cho nguoi duoc phep.#
+vtp mode transparent
+spanning-tree mode rapid-pvst
+vlan 10
+ name MGMT
+vlan 20
+ name SERVER
+vlan 40
+ name GUEST
+vlan 50
+ name CAMERA
+vlan 100
+ name ADMIN
+vlan 110
+ name DOCTOR
+vlan 120
+ name NURSE
+vlan 130
+ name LAB
+vlan 150
+ name PHARMA
+vlan 160
+ name FINANCE
+vlan 99
+ name NATIVE
+vlan 999
+ name BLACKHOLE
+interface Port-channel1
+ description TO-DBP-CORE-01-Po1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+interface range GigabitEthernet1/0/1 - 2
+ description TO-DBP-CORE-01-Po1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+ channel-group 1 mode active
+ no shutdown
+interface Port-channel11
+ description TO-DBP-AS-A1-Po1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+interface range GigabitEthernet1/0/3 - 4
+ description TO-DBP-AS-A1-Po1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+ channel-group 11 mode active
+ no shutdown
+interface Port-channel12
+ description TO-DBP-AS-A2-Po1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+interface range GigabitEthernet1/0/5 - 6
+ description TO-DBP-AS-A2-Po1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+ channel-group 12 mode active
+ no shutdown
+interface range GigabitEthernet1/0/7 - 24
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface range GigabitEthernet1/1/1 - 4
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface Vlan10
+ description MGMT
+ ip address 10.2.10.11 255.255.255.0
+ no shutdown
+ip default-gateway 10.2.10.1
+end
+write memory

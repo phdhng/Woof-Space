@@ -1,0 +1,64 @@
+! DBP-SW-SRV-01
+enable
+configure terminal
+hostname DBP-SW-SRV-01
+no ip domain-lookup
+banner motd #DBP-SW-SRV-01 - HospitalNet. Chi danh cho nguoi duoc phep.#
+vtp mode transparent
+spanning-tree mode rapid-pvst
+vlan 10
+ name MGMT
+vlan 20
+ name SERVER
+vlan 40
+ name GUEST
+vlan 50
+ name CAMERA
+vlan 100
+ name ADMIN
+vlan 110
+ name DOCTOR
+vlan 120
+ name NURSE
+vlan 130
+ name LAB
+vlan 150
+ name PHARMA
+vlan 160
+ name FINANCE
+vlan 99
+ name NATIVE
+vlan 999
+ name BLACKHOLE
+interface FastEthernet0/1
+ description TO-DBP-SRV-DC-Fa0
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface FastEthernet0/2
+ description TO-DBP-SRV-FILE-Fa0
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface GigabitEthernet0/1
+ description TO-DBP-CORE-01-Gi1/0/5
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+interface range FastEthernet0/3 - 24
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface range GigabitEthernet0/2
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+! IP quan tri .61 trong VLAN 10 dung cong MGMT rieng noi ve core (QuyetDinh #5), khong dung o ban mo phong
+end
+write memory

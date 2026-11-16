@@ -1,0 +1,100 @@
+! DBP-AS-A2
+enable
+configure terminal
+hostname DBP-AS-A2
+no ip domain-lookup
+banner motd #DBP-AS-A2 - HospitalNet. Chi danh cho nguoi duoc phep.#
+vtp mode transparent
+spanning-tree mode rapid-pvst
+vlan 10
+ name MGMT
+vlan 20
+ name SERVER
+vlan 40
+ name GUEST
+vlan 50
+ name CAMERA
+vlan 100
+ name ADMIN
+vlan 110
+ name DOCTOR
+vlan 120
+ name NURSE
+vlan 130
+ name LAB
+vlan 150
+ name PHARMA
+vlan 160
+ name FINANCE
+vlan 99
+ name NATIVE
+vlan 999
+ name BLACKHOLE
+interface Port-channel1
+ description TO-DBP-DS-A-Po12
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+interface range GigabitEthernet0/1 - 2
+ description TO-DBP-DS-A-Po12
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+ channel-group 1 mode active
+ no shutdown
+interface range FastEthernet0/1 - 4
+ description TO-PC-NURSE
+ switchport mode access
+ switchport access vlan 120
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/5 - 6
+ description TO-PC-LAB
+ switchport mode access
+ switchport access vlan 130
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/7 - 8
+ description TO-PC-PHARMA
+ switchport mode access
+ switchport access vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/9 - 10
+ description TO-PC-DOCTOR
+ switchport mode access
+ switchport access vlan 110
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/11 - 14
+ description TO-AP
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/15 - 18
+ description TO-CAMERA
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/19 - 24
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface Vlan10
+ description MGMT
+ ip address 10.2.10.22 255.255.255.0
+ no shutdown
+ip default-gateway 10.2.10.1
+end
+write memory

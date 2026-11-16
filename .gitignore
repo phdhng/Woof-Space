@@ -8,6 +8,9 @@ epics/*/repos/*
 !epics/*/repos/README.md
 orphan-tasks/*/repos/*
 !orphan-tasks/*/repos/README.md
+hcmut/*/repos/*
+!hcmut/*/repos/README.md
+reviews/
 .env
 test-env/.env.*
 jean-snapshot-*.patch

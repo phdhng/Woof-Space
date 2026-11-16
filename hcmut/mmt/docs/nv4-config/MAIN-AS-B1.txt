@@ -1,0 +1,94 @@
+! MAIN-AS-B1
+enable
+configure terminal
+hostname MAIN-AS-B1
+no ip domain-lookup
+banner motd #MAIN-AS-B1 - HospitalNet. Chi danh cho nguoi duoc phep.#
+vtp mode transparent
+spanning-tree mode rapid-pvst
+vlan 10
+ name MGMT
+vlan 20
+ name SERVER
+vlan 30
+ name DMZ
+vlan 40
+ name GUEST
+vlan 50
+ name CAMERA
+vlan 60
+ name VOICE
+vlan 100
+ name ADMIN
+vlan 110
+ name DOCTOR
+vlan 120
+ name NURSE
+vlan 130
+ name LAB
+vlan 140
+ name RADIO
+vlan 150
+ name PHARMA
+vlan 160
+ name FINANCE
+vlan 170
+ name IT
+vlan 99
+ name NATIVE
+vlan 999
+ name BLACKHOLE
+interface Port-channel1
+ description TO-MAIN-DS-B-Po11
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100-170
+ switchport nonegotiate
+interface range GigabitEthernet0/1 - 2
+ description TO-MAIN-DS-B-Po11
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100-170
+ switchport nonegotiate
+ channel-group 1 mode active
+ no shutdown
+interface range FastEthernet0/1 - 5
+ description TO-PC-ADMIN
+ switchport mode access
+ switchport access vlan 100
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/6 - 10
+ description TO-PC-FINANCE
+ switchport mode access
+ switchport access vlan 160
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/11 - 14
+ description TO-AP
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/15 - 18
+ description TO-CAMERA
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range FastEthernet0/19 - 24
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface Vlan10
+ description MGMT
+ ip address 10.1.10.31 255.255.255.0
+ no shutdown
+ip default-gateway 10.1.10.1
+end
+write memory

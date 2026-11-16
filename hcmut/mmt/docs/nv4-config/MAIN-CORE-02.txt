@@ -1,0 +1,230 @@
+! MAIN-CORE-02
+enable
+configure terminal
+hostname MAIN-CORE-02
+no ip domain-lookup
+banner motd #MAIN-CORE-02 - HospitalNet. Chi danh cho nguoi duoc phep.#
+vtp mode transparent
+spanning-tree mode rapid-pvst
+ip routing
+vlan 10
+ name MGMT
+vlan 20
+ name SERVER
+vlan 30
+ name DMZ
+vlan 40
+ name GUEST
+vlan 50
+ name CAMERA
+vlan 60
+ name VOICE
+vlan 100
+ name ADMIN
+vlan 110
+ name DOCTOR
+vlan 120
+ name NURSE
+vlan 130
+ name LAB
+vlan 140
+ name RADIO
+vlan 150
+ name PHARMA
+vlan 160
+ name FINANCE
+vlan 170
+ name IT
+vlan 99
+ name NATIVE
+vlan 999
+ name BLACKHOLE
+interface Port-channel1
+ description TO-MAIN-DS-A-Po2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100-170
+ switchport nonegotiate
+interface range GigabitEthernet1/0/1 - 2
+ description TO-MAIN-DS-A-Po2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100-170
+ switchport nonegotiate
+ channel-group 1 mode active
+ no shutdown
+interface Port-channel2
+ description TO-MAIN-DS-B-Po2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100-170
+ switchport nonegotiate
+interface range GigabitEthernet1/0/3 - 4
+ description TO-MAIN-DS-B-Po2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100-170
+ switchport nonegotiate
+ channel-group 2 mode active
+ no shutdown
+interface GigabitEthernet1/0/5
+ description TO-MAIN-CORE-01-Gi1/0/5
+ no switchport
+ ip address 10.255.1.18 255.255.255.252
+ no shutdown
+interface GigabitEthernet1/0/6
+ description TO-MAIN-FW-01-Gi1/2
+ no switchport
+ ip address 10.255.1.10 255.255.255.252
+ no shutdown
+interface GigabitEthernet1/0/7
+ description TO-MAIN-FW-02-Gi1/2
+ no switchport
+ ip address 10.255.1.21 255.255.255.252
+ no shutdown
+interface GigabitEthernet1/0/10
+ description TO-MAIN-NVR-01-Fa0
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range GigabitEthernet1/0/8 - 9, GigabitEthernet1/0/11 - 24
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface range GigabitEthernet1/1/1 - 4
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface Vlan10
+ description MGMT
+ ip address 10.1.10.3 255.255.255.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 10 ip 10.1.10.1
+ standby 10 priority 100
+ standby 10 preempt
+ no shutdown
+interface Vlan40
+ description GUEST
+ ip address 10.1.40.3 255.255.254.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 40 ip 10.1.40.1
+ standby 40 priority 100
+ standby 40 preempt
+ no shutdown
+interface Vlan50
+ description CAMERA
+ ip address 10.1.50.3 255.255.254.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 50 ip 10.1.50.1
+ standby 50 priority 110
+ standby 50 preempt
+ no shutdown
+interface Vlan100
+ description ADMIN
+ ip address 10.1.100.3 255.255.255.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 100 ip 10.1.100.1
+ standby 100 priority 100
+ standby 100 preempt
+ no shutdown
+interface Vlan110
+ description DOCTOR
+ ip address 10.1.110.3 255.255.254.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 110 ip 10.1.110.1
+ standby 110 priority 110
+ standby 110 preempt
+ no shutdown
+interface Vlan120
+ description NURSE
+ ip address 10.1.120.3 255.255.254.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 120 ip 10.1.120.1
+ standby 120 priority 100
+ standby 120 preempt
+ no shutdown
+interface Vlan130
+ description LAB
+ ip address 10.1.130.3 255.255.255.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 130 ip 10.1.130.1
+ standby 130 priority 110
+ standby 130 preempt
+ no shutdown
+interface Vlan140
+ description RADIO
+ ip address 10.1.140.3 255.255.255.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 140 ip 10.1.140.1
+ standby 140 priority 100
+ standby 140 preempt
+ no shutdown
+interface Vlan150
+ description PHARMA
+ ip address 10.1.150.3 255.255.255.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 150 ip 10.1.150.1
+ standby 150 priority 110
+ standby 150 preempt
+ no shutdown
+interface Vlan160
+ description FINANCE
+ ip address 10.1.160.3 255.255.255.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 160 ip 10.1.160.1
+ standby 160 priority 100
+ standby 160 preempt
+ no shutdown
+interface Vlan170
+ description IT
+ ip address 10.1.170.3 255.255.255.0
+ ip helper-address 10.1.20.17
+ standby version 2
+ standby 170 ip 10.1.170.1
+ standby 170 priority 110
+ standby 170 preempt
+ no shutdown
+spanning-tree vlan 50,110,130,150,170 root primary
+spanning-tree vlan 10,40,100,120,140,160 root secondary
+router ospf 1
+ router-id 10.1.10.3
+ log-adjacency-changes
+ network 10.1.0.0 0.0.255.255 area 0
+ network 10.255.1.16 0.0.0.3 area 0
+ network 10.255.1.8 0.0.0.3 area 0
+ network 10.255.1.20 0.0.0.3 area 0
+ passive-interface Vlan10
+ passive-interface Vlan40
+ passive-interface Vlan50
+ passive-interface Vlan100
+ passive-interface Vlan110
+ passive-interface Vlan120
+ passive-interface Vlan130
+ passive-interface Vlan140
+ passive-interface Vlan150
+ passive-interface Vlan160
+ passive-interface Vlan170
+!
+! Firewall dinh tuyen bang static route; dong thu 2 la duong du phong qua FW-02
+ip route 0.0.0.0 0.0.0.0 10.255.1.9
+ip route 0.0.0.0 0.0.0.0 10.255.1.22 10
+end
+write memory

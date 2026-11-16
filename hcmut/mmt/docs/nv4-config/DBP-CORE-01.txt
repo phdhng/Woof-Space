@@ -1,0 +1,151 @@
+! DBP-CORE-01
+enable
+configure terminal
+hostname DBP-CORE-01
+no ip domain-lookup
+banner motd #DBP-CORE-01 - HospitalNet. Chi danh cho nguoi duoc phep.#
+vtp mode transparent
+spanning-tree mode rapid-pvst
+ip routing
+vlan 10
+ name MGMT
+vlan 20
+ name SERVER
+vlan 40
+ name GUEST
+vlan 50
+ name CAMERA
+vlan 100
+ name ADMIN
+vlan 110
+ name DOCTOR
+vlan 120
+ name NURSE
+vlan 130
+ name LAB
+vlan 150
+ name PHARMA
+vlan 160
+ name FINANCE
+vlan 99
+ name NATIVE
+vlan 999
+ name BLACKHOLE
+interface Port-channel1
+ description TO-DBP-DS-A-Po1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+interface range GigabitEthernet1/0/1 - 2
+ description TO-DBP-DS-A-Po1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,40,50,99,100,110,120,130,150,160
+ switchport nonegotiate
+ channel-group 1 mode active
+ no shutdown
+interface GigabitEthernet1/0/3
+ description TO-DBP-RTR-01-G0/0
+ no switchport
+ ip address 10.255.2.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet1/0/4
+ description TO-DBP-WLC-01-Gi1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 10
+ switchport trunk allowed vlan 10,40
+ switchport nonegotiate
+ no shutdown
+interface GigabitEthernet1/0/5
+ description TO-DBP-SW-SRV-01-Gi0/1
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+interface GigabitEthernet1/0/6
+ description TO-DBP-NVR-01-Fa0
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+interface range GigabitEthernet1/0/7 - 24
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface range GigabitEthernet1/1/1 - 4
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+interface Vlan10
+ description MGMT
+ ip address 10.2.10.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+interface Vlan20
+ description SERVER
+ ip address 10.2.20.1 255.255.255.0
+ no shutdown
+interface Vlan40
+ description GUEST
+ ip address 10.2.40.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+interface Vlan50
+ description CAMERA
+ ip address 10.2.50.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+interface Vlan100
+ description ADMIN
+ ip address 10.2.100.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+interface Vlan110
+ description DOCTOR
+ ip address 10.2.110.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+interface Vlan120
+ description NURSE
+ ip address 10.2.120.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+interface Vlan130
+ description LAB
+ ip address 10.2.130.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+interface Vlan150
+ description PHARMA
+ ip address 10.2.150.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+interface Vlan160
+ description FINANCE
+ ip address 10.2.160.1 255.255.255.0
+ ip helper-address 10.2.20.11
+ no shutdown
+spanning-tree vlan 10,40,50,100,110,120,130,150,160 root primary
+router ospf 1
+ router-id 10.2.10.1
+ log-adjacency-changes
+ network 10.2.0.0 0.0.255.255 area 0
+ network 10.255.2.0 0.0.0.3 area 0
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan40
+ passive-interface Vlan50
+ passive-interface Vlan100
+ passive-interface Vlan110
+ passive-interface Vlan120
+ passive-interface Vlan130
+ passive-interface Vlan150
+ passive-interface Vlan160
+end
+write memory

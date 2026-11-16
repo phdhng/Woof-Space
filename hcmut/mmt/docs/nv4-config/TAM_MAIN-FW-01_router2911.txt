@@ -1,0 +1,26 @@
+! Router 2911 dung tam thay MAIN-FW-01 de test LAN khi chua co ASA. Thay bang ASA khi Nguoi 5 xong.
+enable
+configure terminal
+hostname MAIN-FW-01
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description TO-MAIN-CORE-01-Gi1/0/6
+ ip address 10.255.1.5 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description TO-MAIN-SW-SRV-01-Gi0/1
+ ip address 10.1.20.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet0/2
+ description TO-MAIN-SW-DMZ-01-Gi0/1
+ ip address 10.1.30.1 255.255.255.0
+ no shutdown
+router ospf 1
+ router-id 10.1.10.4
+ network 10.255.1.4 0.0.0.3 area 0
+ network 10.1.20.0 0.0.0.255 area 0
+ network 10.1.30.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/1
+ passive-interface GigabitEthernet0/2
+end
+write memory

@@ -1,0 +1,58 @@
+! MAIN-SW-DMZ-02
+enable
+configure terminal
+hostname MAIN-SW-DMZ-02
+no ip domain-lookup
+banner motd #MAIN-SW-DMZ-02 - HospitalNet. Chi danh cho nguoi duoc phep.#
+vtp mode transparent
+spanning-tree mode rapid-pvst
+vlan 10
+ name MGMT
+vlan 20
+ name SERVER
+vlan 30
+ name DMZ
+vlan 40
+ name GUEST
+vlan 50
+ name CAMERA
+vlan 60
+ name VOICE
+vlan 100
+ name ADMIN
+vlan 110
+ name DOCTOR
+vlan 120
+ name NURSE
+vlan 130
+ name LAB
+vlan 140
+ name RADIO
+vlan 150
+ name PHARMA
+vlan 160
+ name FINANCE
+vlan 170
+ name IT
+vlan 99
+ name NATIVE
+vlan 999
+ name BLACKHOLE
+interface GigabitEthernet0/1
+ description TO-MAIN-FW-02-Gi1/4
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+interface GigabitEthernet0/2
+ description TO-MAIN-SW-DMZ-01-Gi0/2
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+interface range FastEthernet0/1 - 24
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+! IP quan tri .72 trong VLAN 10 dung cong MGMT rieng noi ve core (QuyetDinh #5), khong dung o ban mo phong
+end
+write memory
