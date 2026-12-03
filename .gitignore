@@ -4,6 +4,7 @@
 .claude/agents
 .claude/skills
 .claude/commands
+.claude/settings.json
 epics/*/repos/*
 !epics/*/repos/README.md
 orphan-tasks/*/repos/*
